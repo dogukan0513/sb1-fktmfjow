@@ -1,0 +1,70 @@
+<div class="group relative bg-white rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden">
+  {% if product.compare_at_price > product.price %}
+    {% assign discount = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price %}
+    <div class="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full z-10">
+      -{{ discount }}%
+    </div>
+  {% endif %}
+
+  <div class="relative overflow-hidden">
+    <a href="{{ product.url }}">
+      <img
+        src="{{ product.featured_image | image_url: width: 400 }}"
+        alt="{{ product.title | escape }}"
+        class="w-full h-64 sm:h-72 object-cover group-hover:scale-105 transition-transform duration-500"
+        loading="lazy"
+      />
+    </a>
+    
+    <!-- Quick Actions Overlay -->
+    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-4">
+      <div class="flex space-x-2">
+        <a
+          href="{{ product.url }}"
+          class="bg-white text-slate-800 px-4 py-2 rounded-full text-sm font-medium hover:bg-slate-100 transition-colors"
+        >
+          Quick View
+        </a>
+        <button
+          onclick="addToCart({{ product.selected_or_first_available_variant.id }})"
+          class="bg-amber-600 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-amber-700 transition-colors"
+          {% unless product.available %}disabled{% endunless %}
+        >
+          {% if product.available %}Add to Cart{% else %}Sold Out{% endif %}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Info -->
+  <div class="p-4">
+    <div class="mb-1">
+      <span class="text-xs text-slate-500 uppercase tracking-wide">
+        {{ product.type }}
+      </span>
+    </div>
+    
+    <h3 class="font-semibold text-slate-800 mb-2 group-hover:text-amber-600 transition-colors">
+      <a href="{{ product.url }}">{{ product.title }}</a>
+    </h3>
+
+    <!-- Price -->
+    <div class="flex items-center space-x-2">
+      <span class="text-lg font-bold text-slate-800">
+        {{ product.price | money }}
+      </span>
+      {% if product.compare_at_price > product.price %}
+        <span class="text-sm text-slate-500 line-through">
+          {{ product.compare_at_price | money }}
+        </span>
+      {% endif %}
+    </div>
+
+    <!-- Stock Status -->
+    {% unless product.available %}
+      <div class="mt-2">
+        <span class="text-xs text-red-500 font-medium">Out of Stock</span>
+      </div>
+    {% endunless %}
+  </div>
+</div>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Revitakor Shopify Theme</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .download-btn {
+            background: #007cba;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            display: inline-block;
+            margin: 20px 0;
+        }
+        .download-btn:hover {
+            background: #005a87;
+        }
+        .instructions {
+            text-align: left;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Revitakor Shopify Theme</h1>
+        <p>Your premium fashion e-commerce theme is ready!</p>
+        
+        <button class="download-btn" onclick="downloadZip()">
+            📦 Download Theme ZIP
+        </button>
+        
+        <div class="instructions">
+            <h3>📋 Installation Instructions:</h3>
+            <ol>
+                <li>Click the download button above</li>
+                <li>Go to your Shopify admin panel</li>
+                <li>Navigate to <strong>Online Store → Themes</strong></li>
+                <li>Click <strong>"Add theme" → "Upload zip file"</strong></li>
+                <li>Upload the downloaded zip file</li>
+                <li>Click <strong>"Publish"</strong> to make it live</li>
+            </ol>
+        </div>
+        
+        <p style="margin-top: 30px; color: #666; font-size: 14px;">
+            If the download doesn't work, try right-clicking the button and selecting "Save link as..."
+        </p>
+    </div>
+
+    <script>
+        function downloadZip() {
+            // Try to trigger download of the zip file
+            const link = document.createElement('a');
+            link.href = './revitakor-shopify-theme.zip';
+            link.download = 'revitakor-shopify-theme.zip';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>

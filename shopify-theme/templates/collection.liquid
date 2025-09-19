@@ -1,0 +1,148 @@
+{% comment %}
+  Collection template for Revitakor theme
+{% endcomment %}
+
+{% paginate collection.products by 24 %}
+  <div class="collection-page">
+    <!-- Collection Header -->
+    <section class="collection-header">
+      <div class="collection-hero">
+        <h1 class="collection-title">{{ collection.title }}</h1>
+        {% if collection.description != blank %}
+          <p class="collection-description">{{ collection.description }}</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="collection-filters">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="product-count">
+            {{ collection.products.size }} products
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="collection-products">
+      <div class="container">
+        {% if collection.products.size > 0 %}
+          <div class="products-grid">
+            {% for product in collection.products %}
+              {% render 'product-card', product: product %}
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="empty-collection">
+            <p>No products found in this collection.</p>
+          </div>
+        {% endif %}
+
+        <!-- Pagination -->
+        {% if paginate.pages > 1 %}
+          <div class="pagination-wrapper">
+            {{ paginate | default_pagination }}
+          </div>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+{% endpaginate %}
+
+<style>
+  .collection-page {
+    min-height: 100vh;
+    background: #f8fafc;
+  }
+  
+  .collection-header {
+    position: relative;
+    height: 16rem;
+    background: linear-gradient(135deg, #1e293b 0%, #475569 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .collection-hero {
+    text-align: center;
+    color: white;
+  }
+  
+  .collection-title {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+  }
+  
+  .collection-description {
+    font-size: 1.125rem;
+    color: #cbd5e1;
+    max-width: 32rem;
+    margin: 0 auto;
+  }
+  
+  .collection-filters {
+    padding: 2rem 0;
+    background: white;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  
+  .container {
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  
+  .product-count {
+    font-size: 0.875rem;
+    color: #64748b;
+  }
+  
+  .collection-products {
+    padding: 3rem 0;
+  }
+  
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  .empty-collection {
+    text-align: center;
+    padding: 3rem 0;
+    color: #64748b;
+    font-size: 1.125rem;
+  }
+  
+  .pagination-wrapper {
+    margin-top: 3rem;
+    text-align: center;
+  }
+  
+  @media (max-width: 768px) {
+    .collection-title {
+      font-size: 2rem;
+    }
+    
+    .collection-description {
+      font-size: 1rem;
+    }
+    
+    .products-grid {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+  }
+</style>

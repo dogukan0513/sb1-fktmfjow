@@ -1,0 +1,288 @@
+<!-- Homepage template for Revitakor theme -->
+
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-background">
+    <img
+      src="https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&cs=tinysrgb&w=1600"
+      alt="Fashion Collection"
+      class="hero-image"
+    />
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="hero-content">
+    <h1 class="hero-title">
+      Redefine Your
+      <span class="hero-accent">Style Journey</span>
+    </h1>
+    <p class="hero-description">
+      Discover curated fashion pieces that blend contemporary elegance with timeless sophistication. 
+      Elevate your wardrobe with Revitakor's exclusive collections.
+    </p>
+    <div class="hero-actions">
+      <a href="/collections/all" class="btn-primary">
+        Shop Now
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section class="featured-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Featured Collection</h2>
+      <p class="section-description">
+        Discover our carefully curated selection of premium fashion pieces 
+        designed to elevate your style.
+      </p>
+    </div>
+
+    {% if collections.frontpage.products.size > 0 %}
+      <div class="products-grid">
+        {% for product in collections.frontpage.products limit: 8 %}
+          <div class="product-card">
+            <div class="product-image">
+              <a href="{{ product.url }}">
+                <img
+                  src="{{ product.featured_image | image_url: width: 400 }}"
+                  alt="{{ product.title | escape }}"
+                  loading="lazy"
+                />
+              </a>
+            </div>
+            <div class="product-info">
+              <h3><a href="{{ product.url }}">{{ product.title }}</a></h3>
+              <p class="product-price">{{ product.price | money }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <h3>Welcome to Revitakor!</h3>
+        <p>Add products to your store to see them here.</p>
+        <a href="/admin/products" class="btn-primary">Add Products</a>
+      </div>
+    {% endif %}
+
+    <div class="section-footer">
+      <a href="/collections/all" class="btn-secondary">
+        View All Products
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-section {
+    position: relative;
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  
+  .hero-background {
+    position: absolute;
+    inset: 0;
+  }
+  
+  .hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+  }
+  
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    color: white;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  
+  .hero-title {
+    font-size: 4rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+  }
+  
+  .hero-accent {
+    display: block;
+    color: #f59e0b;
+  }
+  
+  .hero-description {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    color: #e5e7eb;
+    max-width: 32rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .btn-primary {
+    background: #f59e0b;
+    color: white;
+    padding: 0.75rem 2rem;
+    border-radius: 9999px;
+    font-size: 1.125rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  
+  .btn-primary:hover {
+    background: #d97706;
+    transform: scale(1.05);
+  }
+  
+  .featured-section {
+    padding: 4rem 0;
+    background: #f8fafc;
+  }
+  
+  .container {
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  
+  .section-title {
+    font-size: 2.25rem;
+    font-weight: bold;
+    color: #1e293b;
+    margin-bottom: 1rem;
+  }
+  
+  .section-description {
+    font-size: 1.125rem;
+    color: #64748b;
+    max-width: 32rem;
+    margin: 0 auto;
+  }
+  
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  .product-card {
+    background: white;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+  }
+  
+  .product-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  .product-image img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+  }
+  
+  .product-info {
+    padding: 1rem;
+  }
+  
+  .product-info h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+  
+  .product-info h3 a {
+    color: #1e293b;
+    text-decoration: none;
+  }
+  
+  .product-info h3 a:hover {
+    color: #f59e0b;
+  }
+  
+  .product-price {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #f59e0b;
+    margin: 0;
+  }
+  
+  .empty-state {
+    text-align: center;
+    padding: 3rem 0;
+    color: #64748b;
+  }
+  
+  .empty-state h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #1e293b;
+  }
+  
+  .empty-state p {
+    font-size: 1.125rem;
+    margin-bottom: 2rem;
+  }
+  
+  .section-footer {
+    text-align: center;
+    margin-top: 3rem;
+  }
+  
+  .btn-secondary {
+    background: #1e293b;
+    color: white;
+    padding: 0.75rem 2rem;
+    border-radius: 9999px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.3s;
+    display: inline-block;
+  }
+  
+  .btn-secondary:hover {
+    background: #334155;
+  }
+  
+  @media (max-width: 768px) {
+    .hero-section {
+      height: 50vh;
+    }
+    
+    .hero-title {
+      font-size: 2.5rem;
+    }
+    
+    .hero-description {
+      font-size: 1rem;
+    }
+    
+    .section-title {
+      font-size: 1.875rem;
+    }
+  }
+</style>

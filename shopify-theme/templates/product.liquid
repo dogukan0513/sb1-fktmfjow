@@ -1,0 +1,343 @@
+{% comment %}
+  Product template for Revitakor theme
+{% endcomment %}
+
+<div class="product-page">
+  <div class="container">
+    <div class="product-layout">
+      <!-- Product Images -->
+      <div class="product-images">
+        <div class="main-image">
+          <img
+            src="{{ product.featured_image | image_url: width: 600 }}"
+            alt="{{ product.title | escape }}"
+            class="product-image"
+            id="main-product-image"
+          />
+        </div>
+        {% if product.images.size > 1 %}
+          <div class="image-thumbnails">
+            {% for image in product.images limit: 4 %}
+              <button
+                class="thumbnail {% if forloop.first %}active{% endif %}"
+                onclick="changeMainImage('{{ image | image_url: width: 600 }}')"
+              >
+                <img src="{{ image | image_url: width: 100 }}" alt="" />
+              </button>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Product Info -->
+      <div class="product-info">
+        <div class="product-type">
+          {{ product.type }}
+        </div>
+        
+        <h1 class="product-title">
+          {{ product.title }}
+        </h1>
+
+        <!-- Price -->
+        <div class="product-price">
+          <span class="current-price">
+            {{ product.price | money }}
+          </span>
+          {% if product.compare_at_price > product.price %}
+            <span class="compare-price">
+              {{ product.compare_at_price | money }}
+            </span>
+          {% endif %}
+        </div>
+
+        <!-- Description -->
+        {% if product.description != blank %}
+          <div class="product-description">
+            {{ product.description }}
+          </div>
+        {% endif %}
+
+        <!-- Product Form -->
+        <form action="/cart/add" method="post" enctype="multipart/form-data" id="product-form">
+          <!-- Variants -->
+          {% unless product.has_only_default_variant %}
+            {% for option in product.options_with_values %}
+              <div class="product-option">
+                <h3 class="option-name">{{ option.name }}:</h3>
+                <div class="option-values">
+                  {% for value in option.values %}
+                    <input
+                      type="radio"
+                      id="option-{{ option.position }}-{{ forloop.index0 }}"
+                      name="options[{{ option.name | escape }}]"
+                      value="{{ value | escape }}"
+                      form="product-form"
+                      {% if option.selected_value == value %}checked{% endif %}
+                      class="option-input"
+                    >
+                    <label
+                      for="option-{{ option.position }}-{{ forloop.index0 }}"
+                      class="option-label"
+                    >
+                      {{ value }}
+                    </label>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endfor %}
+          {% endunless %}
+
+          <!-- Quantity -->
+          <div class="quantity-selector">
+            <label for="quantity" class="quantity-label">Quantity:</label>
+            <input
+              type="number"
+              id="quantity"
+              name="quantity"
+              value="1"
+              min="1"
+              class="quantity-input"
+            >
+          </div>
+
+          <!-- Add to Cart Button -->
+          <div class="add-to-cart">
+            <button
+              type="submit"
+              name="add"
+              class="add-to-cart-btn"
+              {% unless product.available %}disabled{% endunless %}
+            >
+              {% if product.available %}
+                Add to Cart
+              {% else %}
+                Sold Out
+              {% endif %}
+            </button>
+          </div>
+
+          <select name="id" id="product-select" class="variant-select">
+            {% for variant in product.variants %}
+              <option
+                value="{{ variant.id }}"
+                {% if variant == product.selected_or_first_available_variant %}selected="selected"{% endif %}
+                {% unless variant.available %}disabled{% endunless %}
+              >
+                {{ variant.title }} - {{ variant.price | money }}
+              </option>
+            {% endfor %}
+          </select>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .product-page {
+    min-height: 100vh;
+    background: #f8fafc;
+  }
+  
+  .container {
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 3rem 1rem;
+  }
+  
+  .product-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+  
+  .main-image {
+    margin-bottom: 1rem;
+  }
+  
+  .product-image {
+    width: 100%;
+    height: 24rem;
+    object-fit: cover;
+    border-radius: 0.5rem;
+  }
+  
+  .image-thumbnails {
+    display: flex;
+    gap: 0.5rem;
+  }
+  
+  .thumbnail {
+    width: 4rem;
+    height: 4rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 0.25rem;
+    overflow: hidden;
+    cursor: pointer;
+    background: none;
+    padding: 0;
+  }
+  
+  .thumbnail.active {
+    border-color: #f59e0b;
+  }
+  
+  .thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .product-type {
+    font-size: 0.875rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+  
+  .product-title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #1e293b;
+    margin-bottom: 1rem;
+  }
+  
+  .product-price {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .current-price {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #1e293b;
+  }
+  
+  .compare-price {
+    font-size: 1.25rem;
+    color: #64748b;
+    text-decoration: line-through;
+  }
+  
+  .product-description {
+    color: #64748b;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+  
+  .product-option {
+    margin-bottom: 1.5rem;
+  }
+  
+  .option-name {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  
+  .option-values {
+    display: flex;
+    gap: 0.5rem;
+  }
+  
+  .option-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  .option-label {
+    padding: 0.5rem 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .option-input:checked + .option-label {
+    border-color: #f59e0b;
+    background: #fef3c7;
+    color: #d97706;
+  }
+  
+  .quantity-selector {
+    margin-bottom: 1.5rem;
+  }
+  
+  .quantity-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  
+  .quantity-input {
+    width: 5rem;
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.25rem;
+  }
+  
+  .add-to-cart {
+    margin-bottom: 1.5rem;
+  }
+  
+  .add-to-cart-btn {
+    width: 100%;
+    background: #f59e0b;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 9999px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  
+  .add-to-cart-btn:hover:not(:disabled) {
+    background: #d97706;
+  }
+  
+  .add-to-cart-btn:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+  }
+  
+  .variant-select {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+  }
+  
+  @media (max-width: 1024px) {
+    .product-layout {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    
+    .product-title {
+      font-size: 1.5rem;
+    }
+    
+    .current-price {
+      font-size: 1.5rem;
+    }
+  }
+</style>
+
+<script>
+  function changeMainImage(src) {
+    document.getElementById('main-product-image').src = src;
+    
+    // Update active thumbnail
+    const thumbnails = document.querySelectorAll('.thumbnail');
+    thumbnails.forEach(thumb => thumb.classList.remove('active'));
+    event.target.closest('.thumbnail').classList.add('active');
+  }
+</script>
